@@ -3,9 +3,9 @@
 ## ✅ What Was Fixed
 
 ### 1. Created `vercel.json`
-- Configures Vercel to handle PHP files using `@vercel/php`
+- Configures Vercel to handle PHP files using `vercel-php@0.7.4` runtime
 - Sets up routing rules for static assets and PHP files
-- Defines the build process
+- Uses Vercel v2 `functions` syntax (not the old `builds` syntax)
 
 ### 2. Created `api/index.php`
 - Serverless function entry point
@@ -56,5 +56,6 @@
 
 ## 📚 Full Documentation
 
-See `VERCEL_DEPLOYMENT_GUIDE.md` for complete explanation and troubleshooting.
+- `VERCEL_DEPLOYMENT_GUIDE.md` - Complete deployment guide
+- `PHP_RUNTIME_FIX.md` - Detailed explanation of the runtime fix
 

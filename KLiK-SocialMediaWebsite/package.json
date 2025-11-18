@@ -1,0 +1,11 @@
+{
+  "name": "klik-social-media",
+  "version": "1.0.0",
+  "description": "KLiK Social Media Website - PHP Application",
+  "engines": {
+    "node": ">=18.x"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
+
