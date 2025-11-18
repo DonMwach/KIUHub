@@ -1,0 +1,37 @@
+# Vercel ignore file
+# Files and directories to exclude from deployment
+
+# Development files
+nbproject/
+.git/
+.gitignore
+*.md
+DEPLOYMENT.md
+README.md
+upcoming_features.txt
+
+# IDE files
+.idea/
+.vscode/
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment files (if any)
+.env.local
+.env.development
+
+# Database files (should use external database)
+*.sql
+klik_database.sql
+
+# Temporary files
+tmp/
+temp/
+
