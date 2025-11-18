@@ -1,0 +1,472 @@
+/**
+ * forum-style.css
+ * * This stylesheet combines the older forum styles with the new social media post
+ * layout, ensuring modern sections (like post-item and action-btn) take priority
+ * and the Pin/Unpin button is correctly displayed.
+ */
+
+/* ================================================= */
+/* --- 0. UTILITIES & GLOBAL BUTTON STYLES --- */
+/* ================================================= */
+
+/* Selection Highlight */
+::selection {
+    background: #000;
+    color: #fff;
+}
+
+::-moz-selection {
+    background: #000;
+    color: #fff;
+}
+
+/* Global Flex Utilities */
+.d-flex { display: flex !important; }
+.justify-content-center { justify-content: center !important; }
+
+/* Primary Button Styles (General/Global) */
+.btn-primary, .btn-block {
+    color: #fff;
+    padding: 10px 34px;
+    background-color: #4f5173; /* Primary Color */
+    border-color: #fdfffb;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover, .btn-block:hover,
+.btn-primary:focus, .btn-primary:active, .btn-primary.active, .open .dropdown-toggle.btn-primary {
+    color: #cee8f0;
+    padding: 10px 34px;
+    background-color: #404264;
+    border-color: #000;
+}
+
+/* Default Button Styles */
+.btn-default {
+    color: #000;
+    padding: 12px 36px;
+    background-color: #fff;
+    border-color: #313438;
+    transition: all 0.2s ease;
+}
+
+.btn-default:hover,
+.btn-default:focus, .btn-default:active, .btn-default.active, .open .dropdown-toggle.btn-default {
+    color: #fff;
+    background-color: #000;
+    border-color: #fff;
+    padding: 12px 36px;
+    box-shadow: 8px 5px 5px #888;
+}
+
+/* Icon Defaults */
+.fa {
+    color: grey;
+}
+
+
+/* ================================================= */
+/* --- 1. MAIN LAYOUT & FORMS (Social Feed Container) --- */
+/* ================================================= */
+
+.topic-title { 
+    color: #4f5173; 
+    font-weight: 700; 
+}
+
+.main-content-card {
+    /* Centralized content container for the social feed look */
+    max-width: 600px;
+    width: 100%;
+    margin-top: 20px;
+    border: 1px solid #e1e8ed;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    padding: 0 !important;
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+/* Form and Reply Styles */
+.main-content-card form {
+    padding: 20px;
+}
+
+#reply-form {
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    box-shadow: none;
+    height: auto; /* Ensures form control sizing is sensible */
+}
+
+.main-content-card .btn-primary {
+    /* Specific padding for the 'Post Reply' button */
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* "Show X posts" Link Style */
+.show-posts-link {
+    color: #4f5173;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid #e1e8ed;
+    border-top: 1px solid #e1e8ed;
+}
+
+.show-posts-link:hover {
+    background-color: #f7f9fa;
+}
+
+
+/* ================================================= */
+/* --- 2. SOCIAL MEDIA POST STYLES (Feed Item) --- */
+/* ================================================= */
+
+.post-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #e1e8ed;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: background-color 0.1s ease;
+}
+
+.post-item:hover {
+    background-color: #f7f9fa;
+}
+
+/* --- Post Header (Avatar and User Info) --- */
+.post-header-social {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 5px;
+}
+
+.user-avatar-link {
+    margin-right: 10px;
+}
+
+.user-avatar-sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-info-social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    font-size: 15px;
+    margin-top: 3px;
+}
+
+.user-name-link {
+    font-weight: bold;
+    color: #000;
+    margin-right: 5px;
+    text-decoration: none;
+}
+
+.user-name-link:hover {
+    text-decoration: underline;
+}
+
+.user-handle, .time-stamp {
+    color: #657786;
+    margin-right: 5px;
+}
+
+/* --- Post Content --- */
+.post-content-social {
+    padding-left: 58px;
+    margin-bottom: 10px;
+}
+
+.post-content-social p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #333;
+}
+
+
+/* ================================================= */
+/* --- 3. POST ACTIONS (Like, Pin, Share, Delete) --- */
+/* ================================================= */
+
+.post-actions-social {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 100px 0 58px;
+}
+
+.action-btn {
+    color: #657786;
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s ease-in-out;
+}
+
+.action-btn i {
+    margin-right: 5px;
+    font-size: 1.2em;
+}
+
+.action-btn span {
+    font-size: 0.9em;
+}
+
+/* Hover effects */
+.comment-btn:hover { color: #ff9000; }
+.like-btn:hover { color: #e0245e; }
+.share-btn:hover { color: #4f5173; }
+
+/* Style for liked posts */
+.like-btn.liked {
+    color: #e0245e;
+}
+
+/* Style for the delete button (floating right) */
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.2em;
+    opacity: 0.7;
+    color: red !important; /* Ensure it stays red */
+    transition: opacity 0.1s ease;
+}
+
+.delete-btn:hover {
+    opacity: 1.0;
+}
+
+/* --- Pinning Styles & Fix --- */
+
+/* Highlight the post when 'post-pinned' class is applied by PHP */
+.post-item.post-pinned {
+    border: 1px solid #00acee; /* Light blue border for pinned post */
+    background-color: #f7f9fa; /* Very light background for distinction */
+}
+
+/* FIX: Ensure the Pin/Unpin button is visible and styled correctly */
+.post-actions-social .pin-btn {
+    font-size: 1.1em;
+    cursor: pointer;
+    display: flex; 
+    align-items: center;
+    padding: 5px; 
+    border-radius: 5px;
+}
+
+.post-actions-social .pin-btn:hover {
+    background-color: #e1e8ed; 
+}
+
+/* PINNED ICON COLOR: Pinned icon is blue/primary */
+.post-actions-social .pin-btn i.fa-thumbtack.text-primary {
+    color: #00acee !important; /* Use a strong blue for the pinned state */
+}
+
+/* UNPIN ICON COLOR: The default/unpinned icon is grey, but should turn orange on hover */
+.post-actions-social .pin-btn:not(:has(i.fa-thumbtack)) i.fa-thumb-tack:hover {
+    color: #ff9000 !important; /* Orange hover for the unpinned button (fa-thumb-tack) */
+}
+
+
+/* ================================================= */
+/* --- 4. BREADCRUMB & PAGINATION --- */
+/* ================================================= */
+
+.breadcrumb-item.active {
+    color: #ff9000; /* Your Orange Highlight Color */
+    font-weight: 600;
+}
+
+.breadcrumb {
+    background-color: #636363;
+    box-shadow: 3px 3px 10px 1px rgba(0, 0, 0, 0.1);
+}
+
+.page-item.active .page-link {
+    z-index: 1;
+    color: #e6faff;
+    background-color: #4f5173;
+    border-color: #4a4b5a;
+    box-shadow: 3px 3px 10px 1px rgba(0, 0, 0, 0.3);
+}
+
+.page-link {
+    position: relative;
+    display: block;
+    padding: .5rem .75rem;
+    margin-left: -1px;
+    line-height: 1.25;
+    color: #4f5152;
+    background-color: #fff;
+    border: 1px solid #d5d6d8;
+    box-shadow: 3px 3px 10px 1px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ================================================= */
+/* --- 5. LEGACY/DEPRECATED FORUM STYLES --- */
+/* --- These are kept to prevent layout breakage but are mostly superseded. --- */
+/* ================================================= */
+
+.card {
+    /* General card style - used outside of main-content-card */
+    padding: 1.3rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: .25rem;
+    box-shadow: 3px 3px 10px 1px rgba(0, 0, 0, 0.1);
+}
+
+.post-header {
+    margin-bottom: 2.2rem;
+    margin-top: -1rem;
+}
+
+.tag {
+    padding: 1px 10px 1px 8px;
+    color: #e6faff;
+    background: #4f5173;
+}
+
+.post-content {
+    /* Old content style, use .post-content-social instead */
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+}
+
+.date, .likes {
+    /* Old post header styles */
+    margin: -1.3rem;
+    background: #636363;
+    color: #e6faff;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    border-radius: .1rem;
+}
+
+.span-post-no {
+    text-align: right;
+    margin-right: 1rem;
+    float: right;
+}
+
+.post {
+    margin-bottom: 2rem;
+}
+
+a {
+    color: #ececec; 
+    text-decoration: none;
+}
+
+a:hover {
+    color: #d4525c;
+    text-decoration: none;
+}
+
+li a {
+    color: #efefef;
+}
+
+.blk-link {
+    color: black;
+}
+
+.qoute {
+    background: #adaebfd6;
+    color: #fdfdfd;
+    padding-left: .4rem;
+    display: block;
+    margin: 1rem;
+}
+
+.quote-user {
+    color: #191b1b;
+    font-weight: 600;
+}
+
+/* User/Profile styles */
+.user {
+    background: #8386af1c;
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.profile-link {
+    background: #8386af2e;
+    color: #000000;
+    padding-top: .1rem;
+    padding-bottom: .1rem;
+    padding-left: .2rem;
+    padding-right: .2rem;
+    border-radius: .2rem;
+}
+
+/* Old Icon Styles */
+a .fa {
+    color: #ff9000; /* Overridden by .action-btn */
+}
+
+a .fa-trash {
+    color: red; /* Overridden by .delete-btn */
+}
+
+a .fa:hover {
+    color: #FFC382; /* Overridden by .action-btn:hover */
+}
+
+/* Old Post Vote (Hidden) */
+.vote {
+    display: none; 
+}
+
+.vote-count {
+    font-size: 30px;
+}
+
+.user-img {
+    /* Large user image, replaced by .user-avatar-sm */
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Image Display Styles */
+
+.post-image-container {
+    margin-top: 10px;
+    /* Reset left padding for full post width display */
+    margin-left: -58px; 
+    padding: 0 58px 0 58px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.post-reply-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px; /* Match container corner radius */
+    
+    /* Ensure image does not extend beyond post width */
+    width: 100%; 
+}
