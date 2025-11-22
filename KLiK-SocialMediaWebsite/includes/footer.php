@@ -18,10 +18,10 @@
                 <div class="col-sm-2">
                     <h5>About us</h5>
                     <ul>
-                        <li><a href="_klik creators/klik_saad.php">Muhammad Saad</a></li>
-                        <li><a href="_klik creators/klik_anas-imran.php">Anas Imran</a></li>
-                        <li><a href="_klik creators/klik_anas-kamal.php">Anas Kamal</a></li>
-                        <li><a href="_klik creators/klik_ubaid.php">Ubaid Asim</a></li>
+                        <li><a href="_klik creators/klik_saad.php">mR Google</a></li>
+                        <li><a href="_klik creators/klik_anas-imran.php">KIUTESA</a></li>
+                        <li><a href="_klik creators/klik_anas-kamal.php">KIUCSA</a></li>
+                        <li><a href="_klik creators/klik_ubaid.php">SOMAC Dept</a></li>
                     </ul>
                 </div>
                 <div class="col-sm-2">

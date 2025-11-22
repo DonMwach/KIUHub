@@ -58,7 +58,6 @@ include 'includes/HTML-head.php';
                         <br>
                     </div>
 
-                    <!-- NAV TABS (Events first, Forums last) -->
                     <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
                         <li class="nav-item">
                             <a class="nav-link active" id="event-tab" data-toggle="tab" href="#event" role="tab"
@@ -81,81 +80,73 @@ include 'includes/HTML-head.php';
                     <br>
 
                     <div class="tab-content" id="myTabContent">
-
-                        <!-- UPCOMING EVENTS (Now first and active) -->
-                        <div class="tab-pane fade show active" id="event" role="tabpanel" aria-labelledby="event-tab">
-    <!-- Header Section -->
-    <div class="d-flex align-items-center p-3 my-3 text-white-50 bg-purple rounded shadow-sm">
-        <img class="mr-3" src="img/logo.png" alt="" width="48" height="48">
-        <div class="lh-100">
-            <h1 class="mb-0 text-white lh-100">Upcoming Events</h1>
-        </div>
-    </div>
-
-    <!-- Events List Container -->
-    <div class="my-3 p-3 bg-white rounded shadow-sm">
-        <?php
-        $sql = "select event_id, event_by, title, event_date, event_image
-                from events
-                where event_date > now()
-                order by event_date asc
-                LIMIT 5";
-        $stmt = mysqli_stmt_init($conn);
-
-        if (!mysqli_stmt_prepare($stmt, $sql)) {
-            die('SQL error');
-        } else {
-            mysqli_stmt_execute($stmt);
-            $result = mysqli_stmt_get_result($stmt);
-
-            while ($row = mysqli_fetch_assoc($result)) {
-                $earlier = new DateTime(date("Y-m-d"));
-                $later = new DateTime($row['event_date']);
-                $diff = $later->diff($earlier)->format("%a");
-
-                // --- START NEW VERTICAL CARD STRUCTURE ---
-                echo '
-                <div class="card mb-4 shadow-lg border-0 rounded-lg">
-                    <!-- Event Image (Card Top) -->
-                    <a href="event-page.php?id=' . $row['event_id'] . '">
-                        <img class="card-img-top" src="uploads/' . $row['event_image'] . '" alt="' . $row['title'] . '" style="height: 200px; object-fit: cover;">
-                    </a>
-
-                    <!-- Event Details (Card Body) -->
-                    <div class="card-body">
-                        <!-- Title and Link -->
-                        <a href="event-page.php?id=' . $row['event_id'] . '" class="text-decoration-none text-dark">
-                            <h5 class="card-title">' . ucwords($row['title']) . '</h5>
-                        </a>
-
-                        <!-- Date -->
-                        <p class="card-text small text-muted mb-3">
-                            <i class="fa fa-calendar-o mr-1"></i> ' . date("F jS, Y", strtotime($row['event_date'])) . '
-                        </p>
                         
-                        <!-- Status Badge and Delete Action -->
-                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-                            <span class="badge badge-primary p-2 font-weight-bold">' . $diff . ' days remaining</span>';
+                        <!-- upcoming events tab -->
+                        <div class="tab-pane fade show active" id="event" role="tabpanel" aria-labelledby="event-tab">
                             
-                            
-                echo '      </div>
-                    </div>
-                </div>';
-                // --- END NEW VERTICAL CARD STRUCTURE ---
-            }
-        }
-        ?>
-    </div> 
-</div>
+                            <div class="d-flex align-items-center p-3 my-3 text-white-50 bg-purple rounded shadow-sm">
+                                <img class="mr-3" src="img/logo.png" alt="" width="48" height="48">
+                                <div class="lh-100">
+                                    <h1 class="mb-0 text-white lh-100">Upcoming Events</h1>
+                                </div>
+                            </div>
 
-                        <!-- BLOGS TAB -->
+                            <div class="my-3 p-3 bg-white rounded shadow-sm">
+                                <?php
+                                $sql = "select event_id, event_by, title, event_date, event_image
+                                        from events
+                                        where event_date > now()
+                                        order by event_date asc
+                                        LIMIT 5";
+                                $stmt = mysqli_stmt_init($conn);
+
+                                if (!mysqli_stmt_prepare($stmt, $sql)) {
+                                    die('SQL error');
+                                } else {
+                                    mysqli_stmt_execute($stmt);
+                                    $result = mysqli_stmt_get_result($stmt);
+
+                                    while ($row = mysqli_fetch_assoc($result)) {
+                                        $earlier = new DateTime(date("Y-m-d"));
+                                        $later = new DateTime($row['event_date']);
+                                        $diff = $later->diff($earlier)->format("%a");
+
+                                        // --- START CARD STRUCTURE ---
+                                        echo '
+                                        <div class="card mb-4 shadow-lg border-0 rounded-lg">
+                                            <a href="event-page.php?id=' . $row['event_id'] . '">
+                                                <img class="card-img-top event-banner-img" src="uploads/' . $row['event_image'] . '" alt="' . $row['title'] . '">
+                                            </a>
+
+                                            <div class="card-body">
+                                                <a href="event-page.php?id=' . $row['event_id'] . '" class="text-decoration-none text-dark">
+                                                    <h5 class="card-title">' . ucwords($row['title']) . '</h5>
+                                                </a>
+
+                                                <p class="card-text small text-muted mb-3">
+                                                    <i class="fa fa-calendar-o mr-1"></i> ' . date("F jS, Y", strtotime($row['event_date'])) . '
+                                                </p>
+                                                
+                                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                                    <span class="badge badge-primary p-2 font-weight-bold">' . $diff . ' days remaining</span>
+                                                </div>
+                                            </div>
+                                        </div>';
+                                        // --- END CARD STRUCTURE ---
+                                    }
+                                }
+                                ?>
+                            </div>
+                        </div>
+
+                        <!-- latest blogs tab -->                                
                         <div class="tab-pane fade" id="blog" role="tabpanel" aria-labelledby="blog-tab">
                             <div class="d-flex align-items-center p-3 my-3 text-white-50 bg-purple rounded shadow-sm">
                                 <img class="mr-3" src="img/logo.png" alt="" width="48" height="48">
                                 <div class="lh-100">
                                     <h1 class="mb-0 text-white lh-100">Latest Blogs</h1>
                                 </div>
-                            </div>  
+                            </div> 
 
                             <div class="row mb-2">
                                 <?php
@@ -174,30 +165,30 @@ include 'includes/HTML-head.php';
                                     while ($row = mysqli_fetch_assoc($result)) {
                                         echo '<div class="col-md-6">
                                                 <div class="card flex-md-row mb-4 shadow-sm h-md-250">
-                                                  <div class="card-body d-flex flex-column align-items-start">
-                                                    <strong class="d-inline-block mb-2 text-primary">
-                                                        <i class="fa fa-thumbs-up" aria-hidden="true"></i> ' . $row['blog_votes'] . '
-                                                    </strong>
-                                                    <h6 class="mb-0">
-                                                      <a class="text-dark" href="blog-page.php?id=' . $row['blog_id'] . '">' . substr($row['blog_title'], 0, 10) . '...</a>
-                                                    </h6>
-                                                    <small class="mb-1 text-muted">' . date("F jS, Y", strtotime($row['blog_date'])) . '</small>
-                                                    <small class="card-text mb-auto">' . substr($row['blog_content'], 0, 40) . '...</small>
-                                                    <a href="blog-page.php?id=' . $row['blog_id'] . '">Continue reading</a>
-                                                  </div>
-                                                  <a href="blog-page.php?id=' . $row['blog_id'] . '">
-                                                  <img class="card-img-right flex-auto d-none d-lg-block blogindex-cover" 
-                                                        src="uploads/' . $row['blog_img'] . '" alt="Card image cap">
-                                                  </a>
+                                                    <div class="card-body d-flex flex-column align-items-start">
+                                                        <strong class="d-inline-block mb-2 text-primary">
+                                                            <i class="fa fa-thumbs-up" aria-hidden="true"></i> ' . $row['blog_votes'] . '
+                                                        </strong>
+                                                        <h6 class="mb-0">
+                                                            <a class="text-dark" href="blog-page.php?id=' . $row['blog_id'] . '">' . $row['blog_title'] . '</a>
+                                                        </h6>
+                                                        <small class="mb-1 text-muted">' . date("F jS, Y", strtotime($row['blog_date'])) . '</small>
+                                                        <small class="card-text mb-auto">' . substr($row['blog_content'], 0, 40) . '...</small>
+                                                        <a href="blog-page.php?id=' . $row['blog_id'] . '">Continue reading</a>
+                                                    </div>
+                                                    <a href="blog-page.php?id=' . $row['blog_id'] . '">
+                                                    <img class="card-img-right flex-auto d-none d-lg-block blogindex-cover" 
+                                                            src="uploads/' . $row['blog_img'] . '" alt="Card image cap">
+                                                    </a>
                                                 </div>
-                                              </div>';
+                                            </div>';
                                     }
                                 }
-                                ?>        
+                                ?>      
                             </div>
                         </div>
 
-                        <!-- POLLS TAB -->
+                        <!-- latest polls tab -->
                         <div class="tab-pane fade" id="poll" role="tabpanel" aria-labelledby="poll-tab">
                             <div class="d-flex align-items-center p-3 my-3 text-white-50 bg-purple rounded shadow-sm">
                                 <img class="mr-3" src="img/logo.png" alt="" width="48" height="48">
@@ -247,14 +238,14 @@ include 'includes/HTML-head.php';
                             </div>    
                         </div>
 
-                        <!-- RECENT FORUMS (Now last) -->
+                        <!-- latest forum tab -->
                         <div class="tab-pane fade" id="forum" role="tabpanel" aria-labelledby="forum-tab">
                             <div class="d-flex align-items-center p-3 my-3 text-white-50 bg-purple rounded shadow-sm">
                                 <img class="mr-3" src="img/logo.png" alt="" width="48" height="48">
                                 <div class="lh-100">
                                     <h1 class="mb-0 text-white lh-100">Latest Forums</h1>
                                 </div>
-                            </div>  
+                            </div> 
 
                             <div class="row mb-2">
                                 <?php
@@ -277,28 +268,29 @@ include 'includes/HTML-head.php';
                                     $result = mysqli_stmt_get_result($stmt);
 
                                     while ($row = mysqli_fetch_assoc($result)) {
-                                        echo '<div class="col-md-6">
+                                        echo '
+                                        <div class="col-md-6">
                                                 <div class="card flex-md-row mb-4 shadow-sm h-md-250">
                                                 <a href="posts.php?topic=' . $row['topic_id'] . '">
                                                 <img class="card-img-left flex-auto d-none d-lg-block blogindex-cover" 
                                                         src="img/forum-cover.png" alt="Card image cap">
                                                         </a>
-                                                  <div class="card-body d-flex flex-column align-items-start">
-                                                    <strong class="d-inline-block mb-2 text-primary text-center ml-auto">
-                                                        <i class="fa fa-chevron-up" aria-hidden="true"></i><br>' . $row['upvotes'] . '
-                                                    </strong>
-                                                    <h6 class="mb-0">
-                                                      <a class="text-dark" href="posts.php?topic=' . $row['topic_id'] . '">' . substr(ucwords($row['topic_subject']), 0, 15) . '...</a>
-                                                    </h6>
-                                                    <small class="mb-1 text-muted">' . date("F jS, Y", strtotime($row['topic_date'])) . '</small>
-                                                    <small class="card-text mb-auto">Created By: ' . ucwords($row['uidUsers']) . '</small>
-                                                    <a href="posts.php?topic=' . $row['topic_id'] . '">Go To Forum</a>
-                                                  </div>
+                                                    <div class="card-body d-flex flex-column align-items-start">
+                                                        <strong class="d-inline-block mb-2 text-primary text-center ml-auto">
+                                                            <i class="fa fa-chevron-up" aria-hidden="true"></i><br>' . $row['upvotes'] . '
+                                                        </strong>
+                                                        <h6 class="mb-0">
+                                                            <a class="text-dark" href="posts.php?topic=' . $row['topic_id'] . '">' . ucwords($row['topic_subject']) . '</a>
+                                                        </h6>
+                                                        <small class="mb-1 text-muted">' . date("F jS, Y", strtotime($row['topic_date'])) . '</small>
+                                                        <small class="card-text mb-auto">Created By: ' . ucwords($row['uidUsers']) . '</small>
+                                                        <a href="posts.php?topic=' . $row['topic_id'] . '">Go To Forum</a>
+                                                    </div>
                                                 </div>
-                                              </div>';
+                                        </div>';
                                     }
                                 }
-                                ?>        
+                                ?>      
                             </div>
                         </div>
                     </div>
@@ -315,7 +307,7 @@ include 'includes/HTML-head.php';
                     <a href="forum.php" class="btn btn-warning btn-lg btn-block">KIU Forum</a>
                     <a href="hub.php" class="btn btn-secondary btn-lg btn-block">KIU Hub</a>
                     <br><br><br>
-                    <a href="create-event.php" class="btn btn-warning btn-lg btn-block">Create a Event</a>
+                    <a href="create-event.php" class="btn btn-warning btn-lg btn-block">Create an Event</a>
                     <a href="create-blog.php" class="btn btn-secondary btn-lg btn-block">Create a Blog</a>
                     <a href="create-topic.php" class="btn btn-warning btn-lg btn-block">Create a Forum</a>
                     <a href="create-poll.php" class="btn btn-secondary btn-lg btn-block">Create Poll</a>

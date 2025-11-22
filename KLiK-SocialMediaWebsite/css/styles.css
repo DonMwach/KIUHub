@@ -1,4 +1,3 @@
-
 html,
 body {
     height: 100%;
@@ -384,10 +383,20 @@ input[type="radio"].toggle:checked + label:after {
 }
 
 
-.event-cover {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+/* --- NEW: Responsive Vertical Event Banner --- */
+/* 1. Default for Mobile/Tablet */
+.event-banner-img {
+    width: 100%;            /* CRITICAL: This keeps it inside the center column */
+    height: 300px;          
+    object-fit: cover;      
+    object-position: top center; 
+}
+
+/* 2. Override for Desktop (Tall Flyer) */
+@media (min-width: 992px) {
+    .event-banner-img {
+        height: 500px;      /* This gives you the tall portrait look */
+    }
 }
 
 
