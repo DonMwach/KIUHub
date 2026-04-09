@@ -1,0 +1,62 @@
+.notification-item {
+  border: 0;
+  border-radius: 0;
+  padding: 16px 18px;
+}
+
+.notification-item.notification-unread {
+  background-color: #fff8e1;
+  font-weight: 600;
+}
+
+.notification-item:hover {
+  background-color: #f8f9fa;
+  text-decoration: none;
+}
+
+.notification-body {
+  width: 100%;
+}
+
+.notification-text {
+  margin-bottom: 8px;
+}
+
+#notifications-list-page .list-group-item {
+  border: none;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* ============================================== */
+/* === RESPONSIVE DESIGN FOR NOTIFICATIONS === */
+/* ============================================== */
+
+@media (max-width: 768px) {
+    .notification-item {
+        padding: 12px 15px; /* Reduce padding on tablets */
+    }
+
+    .notification-text {
+        font-size: 14px; /* Slightly smaller text */
+        margin-bottom: 6px;
+    }
+
+    .notification-time {
+        font-size: 12px; /* Smaller time text */
+    }
+}
+
+@media (max-width: 576px) {
+    .notification-item {
+        padding: 10px 12px; /* Further reduce padding on mobile */
+    }
+
+    .notification-text {
+        font-size: 13px; /* Smaller text on very small screens */
+        line-height: 1.3; /* Adjust line height */
+    }
+
+    .notification-time {
+        font-size: 11px; /* Even smaller time text */
+    }
+}

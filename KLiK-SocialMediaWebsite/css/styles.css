@@ -600,6 +600,7 @@ h1, h2, h3, h4, h5, h6, p, a, ul, span, li, img, inpot, button{ margin: 0; paddi
     /* Make the poll buttons full width on mobile */
     .funkyradio label {
         min-width: 100%; /* Change fixed min-width to full width */
+        margin-bottom: 10px; /* Add spacing between options */
     }
 
     /* --- Footer Adjustment --- */
@@ -631,4 +632,237 @@ h1, h2, h3, h4, h5, h6, p, a, ul, span, li, img, inpot, button{ margin: 0; paddi
         padding: 3rem 1rem;
     }
 
+    /* --- Creator Portfolio Adjustments --- */
+    .creater-icon {
+        font-size: 80px; /* Smaller icons on mobile */
+        padding: 15px;
+    }
+
+    /* --- Voter Avatars --- */
+    .voter-avatar {
+        width: 35px; /* Slightly smaller avatars */
+        height: 35px;
+    }
+
+    /* --- Event Banner --- */
+    .event-banner-img {
+        height: 250px; /* Shorter banners on mobile */
+    }
+
+    /* --- Social Icons --- */
+    .social-icon {
+        width: 60px; /* Smaller social icons */
+        margin: 8px;
+        padding: 15px;
+    }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 576px) {
+    /* --- Profile Card Further Adjustments --- */
+    .card-profile {
+        width: 95%; /* Even wider on very small screens */
+        margin: 15px auto;
+    }
+
+    .card-img-profile {
+        width: 90px; /* Smaller profile image */
+        height: 90px;
+        margin-top: -45px;
+    }
+
+    .edit-profile {
+        right: 5px;
+        top: 100px;
+    }
+
+    /* --- Blog Author Images --- */
+    .blog-author {
+        width: 80px;
+        height: 80px;
+        margin-top: -40px;
+        right: 15px;
+    }
+
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        margin-top: -60px;
+    }
+
+    /* --- Cover Images --- */
+    .cover-img {
+        height: 180px; /* Shorter cover images */
+    }
+
+    .blog-cover {
+        height: 200px; /* Even shorter blog covers */
+    }
+
+    /* --- Event Banner --- */
+    .event-banner-img {
+        height: 200px; /* Shorter event banners */
+    }
+
+    /* --- Admin Badges --- */
+    #admin-badge,
+    #card-admin-badge {
+        width: 35px;
+        margin-left: -35px;
+    }
+
+    /* --- Navigation --- */
+    .navbar .fa {
+        font-size: 18px; /* Slightly smaller icons */
+    }
+}
+
+/* ============================================== */
+/* === ADDITIONAL RESPONSIVE FIXES === */
+/* ============================================== */
+
+/* Signup Avatar Image */
+@media (max-width: 768px) {
+    #blah {
+        width: 150px !important; /* Smaller avatar on tablets */
+        height: 150px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    #blah {
+        width: 120px !important; /* Even smaller avatar on mobile */
+        height: 120px !important;
+    }
+}
+
+/* ============================================== */
+/* === NAVBAR DROPDOWN FIXES FOR MOBILE === */
+/* ============================================== */
+
+/* Ensure dropdown menu appears correctly on mobile */
+.navbar-light .navbar-nav .dropdown-menu {
+    position: absolute;
+    right: 0;
+    left: auto;
+    min-width: 200px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 8px 0;
+}
+
+/* Ensure dropdown toggle works on mobile */
+.navbar-light .navbar-nav .nav-link.dropdown-toggle {
+    padding: 0.5rem 0.75rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dropdown menu items styling */
+.navbar-light .navbar-nav .dropdown-menu .dropdown-item {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    color: #333;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-light .navbar-nav .dropdown-menu .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #ff9000;
+}
+
+/* Dropdown divider styling */
+.navbar-light .navbar-nav .dropdown-menu .dropdown-divider {
+    margin: 5px 0;
+}
+
+/* Navbar Dropdown Styling */
+.navbar .dropdown-menu {
+    position: absolute;
+    top: 45px;
+    right: -10px;
+    left: auto;
+    min-width: 180px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+    display: none;
+}
+
+.navbar .dropdown-menu.show {
+    display: block !important;
+}
+
+.nav-item.dropdown.show .dropdown-menu {
+    display: block !important;
+}
+
+.navbar .dropdown-toggle::after {
+    display: none;
+}
+
+.navbar .dropdown-item {
+    color: #333;
+    padding: 10px 20px;
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.navbar .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #ff9000;
+}
+
+.navbar .dropdown-divider {
+    margin: 5px 0;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Mobile navbar spacing adjustments */
+@media (max-width: 768px) {
+    .navbar .nav-link {
+        padding: 0.3rem 0.5rem !important;
+    }
+
+    .navbar .nav-item.px-3 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+
+    .navbar .fa-2x {
+        font-size: 1.4rem;
+    }
+
+    .navbar .dropdown-menu {
+        min-width: 170px;
+        right: -10px;
+    }
+
+    .navbar .dropdown-item {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 576px) {
+    .navbar .dropdown-menu {
+        min-width: 150px;
+        right: -20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar .dropdown-item {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
 }

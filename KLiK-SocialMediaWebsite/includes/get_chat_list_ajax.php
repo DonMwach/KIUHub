@@ -58,6 +58,7 @@ LEFT JOIN
     )
 WHERE 
     u.idUsers != ? -- Exclude the current user from the list
+    AND c.id IS NOT NULL -- Only show users where a conversation exists
 ORDER BY 
     m.msg_time DESC, u.idUsers DESC; -- Order by latest message time first, then by user ID
 ";

@@ -61,10 +61,11 @@ if (isset($_POST['reset-request-submit']))
     
     $to = $userEmail;
     $subject = 'Reset Your Password';
-    $message = '<p>We received a password reset request. The link to your password is below.'
-            . 'if you did not make this request, you can ignore this email.</p></br>'
-            . '<p>Here is your password reset link: </br>'
-            . '<a href=""' . $url . '">' .  $url . '</a></p>';
+    $safeUrl = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    $message = '<p>We received a password reset request. The link to your password is below. '
+            . 'If you did not make this request, you can ignore this email.</p><br>'
+            . '<p>Here is your password reset link:<br>'
+            . '<a href="' . $safeUrl . '">' .  $safeUrl . '</a></p>';
     
             $mail = new PHPMailer(true);            
             

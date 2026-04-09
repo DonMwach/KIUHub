@@ -135,6 +135,12 @@ include 'includes/HTML-head.php';
                     $insert = $conn->prepare("INSERT INTO event_attendance (event_id, user_id) VALUES (?, ?)");
                     $insert->bind_param("ii", $eventId, $_SESSION['userId']);
                     $insert->execute();
+
+                    // Create notification for event organizer
+                    include 'includes/notification_helper.php';
+                    $notificationText = ucwords($_SESSION['userUid']) . " is attending your event: " . ucwords($row['title']);
+                    $notificationLink = "event-page.php?id=" . $eventId;
+                    logNotification($conn, $row['event_by'], $_SESSION['userId'], 'reaction', 'event', $eventId, $notificationText, $notificationLink);
                 }
             }
 

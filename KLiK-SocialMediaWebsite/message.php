@@ -30,7 +30,7 @@ include 'includes/HTML-head.php';
 
 <div class="cover">
     <div class="messaging">
-        <div class="inbox_msg">
+        <div class="inbox_msg<?php echo $targetUserId ? ' chat-view' : ''; ?>">
 
             <div class="inbox_people">
                 <div class="headind_srch">
@@ -157,35 +157,13 @@ include 'includes/HTML-head.php';
                 </div>
             </div>
 
-            <div class="mesgs">
+            <div class="mesgs" id="mesgs">
                 <div class="msg_history">
 
                     <?php
                     // --- Message display logic (Right side, using $targetUserId) ---
                     if ($targetUserId) {
                         $user_two = $targetUserId; 
-
-                        // IMPORTANT: Mark all messages as read once this chat is opened.
-                        // This must happen after authentication and validation, before displaying messages.
-                        $sql_read = "UPDATE messages 
-                                    SET msg_read = 1 
-                                    WHERE user_to = ? 
-                                    AND (
-                                        (user_from = ? AND user_to = ?) 
-                                        OR (user_from = ? AND user_to = ?)
-                                    )";
-                        
-                        $stmt_read = mysqli_stmt_init($conn);
-
-                        if (mysqli_stmt_prepare($stmt_read, $sql_read)) {
-                            mysqli_stmt_bind_param($stmt_read, "sssss", 
-                                $_SESSION['userId'], 
-                                $user_two, $_SESSION['userId'],
-                                $_SESSION['userId'], $user_two
-                            );
-                            mysqli_stmt_execute($stmt_read);
-                        }
-
 
                         // Validate that the user exists and isn’t the same as current user
                         $sql = "SELECT idUsers FROM users WHERE idUsers = ? AND idUsers != ?";
@@ -205,7 +183,7 @@ include 'includes/HTML-head.php';
                             die("Invalid user ID.");
                         }
 
-                        // Check if conversation exists between both users
+                        // Check if a conversation already exists between both users
                         $sql = "SELECT * FROM conversation 
                                     WHERE (user_one = ? AND user_two = ?) 
                                     OR (user_one = ? AND user_two = ?)";
@@ -229,21 +207,32 @@ include 'includes/HTML-head.php';
                         if (mysqli_num_rows($conver) > 0) {
                             $fetch = mysqli_fetch_assoc($conver);
                             $conversation_id = $fetch['id'];
-                        } else {
-                            // If no conversation exists, create one
-                            $sql = "INSERT INTO conversation (user_one, user_two) VALUES (?, ?)";
-                            $stmt = mysqli_stmt_init($conn);
 
-                            if (!mysqli_stmt_prepare($stmt, $sql)) {
-                                die("SQL error");
+                            // Only mark read if there is an existing conversation and messages may exist
+                            $sql_read = "UPDATE messages 
+                                        SET msg_read = 1 
+                                        WHERE conversation_id = ? 
+                                        AND user_to = ?";
+                            $stmt_read = mysqli_stmt_init($conn);
+
+                            if (mysqli_stmt_prepare($stmt_read, $sql_read)) {
+                                mysqli_stmt_bind_param($stmt_read, "is", 
+                                    $conversation_id, 
+                                    $_SESSION['userId']
+                                );
+                                mysqli_stmt_execute($stmt_read);
                             }
-
-                            mysqli_stmt_bind_param($stmt, "ss", $_SESSION['userId'], $user_two);
-                            mysqli_stmt_execute($stmt);
-                            $conversation_id = mysqli_insert_id($conn);
+                        } else {
+                            $conversation_id = null;
                         }
-                        
-                        // --- MESSAGE HISTORY FETCHING (Omitted for brevity, assumed to be here) ---
+
+                        if (!$conversation_id) {
+                            echo "<div class='text-center'>
+                                    <br><br><br>
+                                    <h1 class='text-white'>This conversation has no messages yet.</h1>
+                                    <p class='text-white-50'>Type a message to start chatting.</p>
+                                  </div>";
+                        }
                         
                     } else {
                         // Default view when no chat is selected
@@ -259,12 +248,11 @@ include 'includes/HTML-head.php';
 
                 <div class="type_msg">
                     <div class="input_msg_write">
-                        <input type="hidden" id="conversation_id" value="<?php echo base64_encode($conversation_id); ?>">
+                        <input type="hidden" id="conversation_id" value="<?php echo isset($conversation_id) ? base64_encode($conversation_id) : ''; ?>">
                         <input type="hidden" id="user_form" value="<?php echo base64_encode($_SESSION['userId']); ?>">
                         <input type="hidden" id="user_to" value="<?php echo base64_encode($user_two); ?>">
 
-                        <textarea id="message" class="write_msg form-control-plaintext" style="background-color: white;"
-                                    placeholder="Type a message"></textarea>
+                        <textarea id="message" class="write_msg" placeholder="Type a message"></textarea>
 
                         <button id="reply" class="msg_send_btn" type="button">
                             <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
@@ -280,6 +268,42 @@ include 'includes/HTML-head.php';
 <script src="js/jquery.min.js"></script>
 <script src="js/bootstrap.min.js"></script>
 <script src="js/script.js"></script>
+
+<!-- WhatsApp-style Mobile Messaging Toggle -->
+<script>
+$(document).ready(function() {
+    // Show chat view if on mobile (576px or less) and a conversation is selected
+    function initializeChatView() {
+        var isMobile = $(window).width() <= 576;
+        var userToValue = $('#user_to').val();
+        var hasConversation = userToValue && userToValue.trim() !== '';
+        
+        if (isMobile && hasConversation) {
+            $('.inbox_msg').addClass('chat-view');
+        } else {
+            $('.inbox_msg').removeClass('chat-view');
+        }
+    }
+
+    // Chat list item click handler (to add chat-view class on mobile)
+    $(document).on('click', '.chat_list', function() {
+        var isMobile = $(window).width() <= 576;
+        if (isMobile) {
+            setTimeout(function() {
+                initializeChatView();
+            }, 100); // Wait for page to load with new chat
+        }
+    });
+
+    // Handle window resize
+    $(window).on('resize', function() {
+        initializeChatView();
+    });
+
+    // Initialize on page load
+    initializeChatView();
+});
+</script>
 
 </body>
 </html>

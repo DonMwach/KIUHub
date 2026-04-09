@@ -83,7 +83,7 @@
             // Conversation is empty
             echo "<div class='text-center'>
                     <br>
-                    <img src='img/empty.png' style='width:500px;'>
+                    <img src='img/empty.png' style='max-width:100%; height:auto; width:500px;' class='img-fluid'>
                   </div>";
         }
     } else {

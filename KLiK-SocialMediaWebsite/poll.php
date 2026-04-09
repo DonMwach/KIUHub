@@ -1,6 +1,7 @@
 <?php
 session_start();
 require 'includes/dbh.inc.php';
+require 'includes/notification_helper.php';
 require 'includes/poll.class.php';
 
 define('TITLE', "Poll | KLiK");
@@ -40,6 +41,19 @@ if (isset($_POST['voteSubmit'])) {
             'poll_vote_by' => $_SESSION['userId']
         ];
         $poll->vote($voteData);
+
+        if (!empty($pollData['poll']['created_by']) && $pollData['poll']['created_by'] != $_SESSION['userId']) {
+            logNotification(
+                $conn,
+                $pollData['poll']['created_by'],
+                $_SESSION['userId'],
+                'reaction',
+                'poll',
+                $_POST['pollID'],
+                'Someone voted in your poll.',
+                'poll.php?poll=' . $_POST['pollID']
+            );
+        }
     }
 
     // Redirect immediately to avoid header issues

@@ -20,9 +20,9 @@ if (isset($_POST['reset-password-submit']))
     
     $currentDate = date("U");
     
-    require 'dbh.inc.php';
+    require __DIR__ . '/dbh.inc.php';
     
-    $sql = 'select * from pwdReset where pwdResetSelector=? and pwdResetExpires>='.$currentDate;
+    $sql = 'select * from pwdReset where pwdResetSelector=? and pwdResetExpires >= ?';
     $stmt = mysqli_stmt_init($conn);
     
     if (!mysqli_stmt_prepare($stmt, $sql))
@@ -32,7 +32,7 @@ if (isset($_POST['reset-password-submit']))
     }
     else
     {
-        mysqli_stmt_bind_param($stmt, "s", $selector);
+        mysqli_stmt_bind_param($stmt, "si", $selector, $currentDate);
         mysqli_stmt_execute($stmt);
         $results = mysqli_stmt_get_result($stmt);
         
@@ -47,9 +47,9 @@ if (isset($_POST['reset-password-submit']))
             $tokenBin = hex2bin($validator);
             $tokenCheck = password_verify($tokenBin, $row['pwdResetToken']);
             
-            if ($tokenCheck === false)
+            if ($tokenBin === false || $tokenCheck === false)
             {
-                echo 'You need to re-submit your reset request';
+                echo 'Invalid or expired reset token. Please re-submit your reset request.';
                 exit();
             }
             else if ($tokenCheck === true)
@@ -102,6 +102,7 @@ if (isset($_POST['reset-password-submit']))
                                 
                                 //update the index page to show a msg for this 
                                 header ('Location: ../login.php?newpwd=passwordupdated');
+                                exit();
                             }
                         }
                     }

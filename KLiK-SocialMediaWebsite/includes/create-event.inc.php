@@ -27,43 +27,43 @@ if (isset($_POST['add-event-submit'])) {
     }
     
     // --- 4. Handle File Upload (Event Cover Image) ---
+    $fileNewName = 'default-event.png'; // Default image if no upload is provided
 
-    $file = $_FILES['dp']; // 'dp' is the name of your file input
-    $fileName = $file['name'];
-    $fileTmpName = $file['tmp_name'];
-    $fileSize = $file['size'];
-    $fileError = $file['error'];
-    $fileType = $file['type'];
+    if (isset($_FILES['dp']) && !empty($_FILES['dp']['name'])) {
+        $file = $_FILES['dp'];
+        $fileName = $file['name'];
+        $fileTmpName = $file['tmp_name'];
+        $fileSize = $file['size'];
+        $fileError = $file['error'];
+        $fileType = $file['type'];
 
-    $fileExt = explode('.', $fileName);
-    $fileActualExt = strtolower(end($fileExt));
+        $fileExt = explode('.', $fileName);
+        $fileActualExt = strtolower(end($fileExt));
 
-    $allowed = array('jpg', 'jpeg', 'png');
+        $allowed = array('jpg', 'jpeg', 'png');
 
-    if (in_array($fileActualExt, $allowed)) {
-        if ($fileError === 0) {
-            // Check file size (e.g., 5MB limit)
-            if ($fileSize < 5000000) { 
-                // Create a unique file name
-                $fileNewName = uniqid('', true) . "." . $fileActualExt;
-                $fileDestination = '../uploads/' . $fileNewName;
+        if (in_array($fileActualExt, $allowed)) {
+            if ($fileError === 0) {
+                if ($fileSize < 5000000) {
+                    $fileNewName = uniqid('', true) . "." . $fileActualExt;
+                    $fileDestination = '../uploads/' . $fileNewName;
 
-                // Move the uploaded file
-                if (!move_uploaded_file($fileTmpName, $fileDestination)) {
-                    header("Location: ../create-event.php?error=uploadfailed");
+                    if (!move_uploaded_file($fileTmpName, $fileDestination)) {
+                        header("Location: ../create-event.php?error=uploadfailed");
+                        exit();
+                    }
+                } else {
+                    header("Location: ../create-event.php?error=filetoobig");
                     exit();
                 }
             } else {
-                header("Location: ../create-event.php?error=filetoobig");
+                header("Location: ../create-event.php?error=uploaderror");
                 exit();
             }
         } else {
-            header("Location: ../create-event.php?error=uploaderror");
+            header("Location: ../create-event.php?error=invalidimagetype");
             exit();
         }
-    } else {
-        // Set a default image name if no valid image was uploaded
-        $fileNewName = 'default-event.png'; // Make sure you have a default image here
     }
 
     // --- 5. Insert Data into Database ---

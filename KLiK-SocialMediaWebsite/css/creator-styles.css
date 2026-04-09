@@ -236,3 +236,88 @@ header .downlad-btn:hover{ -webkit-transform: translateY(-4px); transform: trans
 
 .copyright{ text-align: center; padding: 30px 0; background: #28023D; }
 
+/* ============================================== */
+/* === RESPONSIVE DESIGN FOR CREATOR PORTFOLIO === */
+/* ============================================== */
+
+@media (max-width: 768px) {
+    .intro .profile-img {
+        height: 150px; /* Smaller profile image on tablets */
+        width: 150px;
+    }
+
+    .intro .social-icons > li > a {
+        height: 30px; /* Smaller social icons */
+        line-height: 30px;
+        width: 30px;
+        margin: 0 5px; /* Adjust spacing */
+    }
+
+    .radial-progress {
+        max-width: 140px; /* Smaller progress circles */
+    }
+
+    .counter .desc {
+        width: 90px; /* Adjust description width */
+        font-size: 12px; /* Smaller text */
+    }
+
+    .line-icon {
+        height: 50px; /* Smaller icons */
+        width: 50px;
+    }
+
+    .section .heading {
+        font-size: 1.8rem; /* Smaller headings */
+    }
+
+    .section .heading:before {
+        width: 40px; /* Smaller heading underline */
+    }
+}
+
+@media (max-width: 576px) {
+    .intro .profile-img {
+        height: 120px; /* Even smaller profile image */
+        width: 120px;
+    }
+
+    .intro .social-icons > li > a {
+        height: 28px; /* Even smaller social icons */
+        line-height: 28px;
+        width: 28px;
+        margin: 0 3px;
+    }
+
+    .radial-progress {
+        max-width: 120px; /* Even smaller progress circles */
+    }
+
+    .counter .desc {
+        width: 80px; /* Smaller description width */
+        font-size: 11px; /* Smaller text */
+        bottom: 2px; /* Adjust position */
+    }
+
+    .line-icon {
+        height: 45px; /* Even smaller icons */
+        width: 45px;
+    }
+
+    .section .heading {
+        font-size: 1.5rem; /* Smaller headings */
+        text-align: center; /* Center headings on small screens */
+    }
+
+    .section .heading:before {
+        width: 35px; /* Smaller heading underline */
+        left: 50%;
+        margin-left: -17.5px; /* Center the underline */
+    }
+
+    .copyright {
+        padding: 20px 10px; /* Reduce footer padding */
+        font-size: 14px; /* Smaller footer text */
+    }
+}
+

@@ -470,3 +470,103 @@ a .fa:hover {
     /* Ensure image does not extend beyond post width */
     width: 100%; 
 }
+
+/* ============================================== */
+/* === RESPONSIVE DESIGN FOR FORUMS === */
+/* ============================================== */
+
+@media (max-width: 768px) {
+    .main-content-card {
+        max-width: 100%; /* Full width on tablets */
+        margin-top: 15px;
+        border-radius: 4px; /* Slightly smaller border radius */
+    }
+
+    .main-content-card form {
+        padding: 15px; /* Reduce padding on mobile */
+    }
+
+    #reply-form {
+        border-radius: 10px;
+        padding: 15px; /* Adjust padding */
+    }
+
+    .post-item {
+        padding: 15px; /* Reduce padding for mobile */
+    }
+
+    .post-content {
+        font-size: 15px; /* Slightly smaller font */
+        line-height: 1.4; /* Adjust line height */
+    }
+
+    .post-author-info {
+        padding: 10px 0; /* Reduce padding */
+    }
+
+    .post-actions {
+        padding: 10px 0; /* Reduce padding */
+    }
+
+    .action-btn {
+        padding: 6px 12px; /* Smaller buttons */
+        font-size: 13px;
+    }
+
+    .post-image-container {
+        margin-left: -15px; /* Adjust for mobile padding */
+        padding: 0 15px 0 15px;
+        margin-top: 8px;
+    }
+
+    .topic-title {
+        font-size: 1.2rem; /* Smaller title on mobile */
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-content-card {
+        margin: 10px 5px; /* Add small margins on very small screens */
+        border-radius: 2px;
+    }
+
+    .main-content-card form {
+        padding: 12px; /* Further reduce padding */
+    }
+
+    #reply-form {
+        padding: 12px;
+    }
+
+    .post-item {
+        padding: 12px; /* Further reduce padding */
+    }
+
+    .post-content {
+        font-size: 14px; /* Smaller font on very small screens */
+    }
+
+    .post-author-name {
+        font-size: 14px; /* Smaller author name */
+    }
+
+    .post-time {
+        font-size: 12px; /* Smaller time text */
+    }
+
+    .action-btn {
+        padding: 5px 10px; /* Even smaller buttons */
+        font-size: 12px;
+    }
+
+    .post-image-container {
+        margin-left: -12px;
+        padding: 0 12px 0 12px;
+    }
+
+    .topic-title {
+        font-size: 1.1rem; /* Even smaller title */
+        text-align: center; /* Center on small screens */
+    }
+}

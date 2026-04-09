@@ -23,17 +23,17 @@
     
         <?php include 'includes/navbar.php'; ?>
         
-        <main role="main" class="container">
-            <div class="mx-5">
-                <div class="d-flex align-items-center p-3 my-3 mx-5 text-white-50 bg-purple rounded shadow-sm">
-                    <img class="mr-3" src="img/logo.png" alt="" width="48" height="48">
+        <main role="main" class="container-fluid px-2 px-md-5">
+            <div class="px-0 px-md-5">
+                <div class="d-flex align-items-center p-3 my-3 px-md-5 text-white-50 bg-purple rounded shadow-sm">
+                    <img class="mr-3" src="img/logo.png" alt="" width="40" height="40">
                   <div class="lh-100">
-                    <h1 class="mb-0 text-white lh-100">KIU Users</h1>
+                    <h1 class="mb-0 text-white lh-100" style="font-size: 1.5rem;">KIU Users</h1>
                     <small>KIUHub</small>
                   </div>
                 </div>
 
-                <div class="my-3 mx-5 p-3 bg-white rounded shadow-sm">
+                <div class="my-3 px-md-5 p-3 bg-white rounded shadow-sm">
                   <h5 class="border-bottom border-gray pb-2 mb-0">Find People in KIU</h5>
 
 

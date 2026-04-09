@@ -1,13 +1,19 @@
 $(document).ready(function(){
     
     // Function to refresh the message history and scroll to the bottom
-    function refreshMessageHistory() {
+    function refreshMessageHistory(forceScrollToBottom) {
         var c_id = $("#conversation_id").val();
         if (c_id) {
+            // Store current scroll position
+            var msgHistory = $(".msg_history");
+            var wasAtBottom = msgHistory.scrollTop() + msgHistory.innerHeight() >= msgHistory[0].scrollHeight - 10;
+
             // Loads the current chat content
-            $(".msg_history").load("includes/get_message_ajax.php?c_id="+c_id, function() {
-                // Always scroll to bottom after new content is loaded
-                $(".msg_history").scrollTop($(".msg_history")[0].scrollHeight);
+            msgHistory.load("includes/get_message_ajax.php?c_id="+c_id, function() {
+                // Scroll to bottom if user was already at the bottom, or if forced (like after sending a message)
+                if (wasAtBottom || forceScrollToBottom) {
+                    msgHistory.scrollTop(msgHistory[0].scrollHeight);
+                }
             });
         }
     }
@@ -76,6 +82,7 @@ $(document).ready(function(){
                 $el.removeClass('notification-unread');
                 // Immediately refresh badge counts
                 updateAlertBadge();
+                updateMessageBadge();
             } else {
                  console.error("Failed to mark notification as read:", response);
             }
@@ -119,26 +126,34 @@ $(document).ready(function(){
             user_form = $.trim($("#user_form").val()),
             user_to = $.trim($("#user_to").val());
     
-        if((message != "") && (conversation_id != "") && (user_form != "") && (user_to != ""))
+        if((message != "") && (user_form != "") && (user_to != ""))
         {
             
             $.post("includes/post_message_ajax.php",{message:message,conversation_id:conversation_id,user_form:user_form,user_to:user_to}, function(data){
-                
+                if (data.indexOf("Posted::") === 0) {
+                    var newCid = data.replace("Posted::", "").trim();
+                    if (newCid !== "") {
+                        $("#conversation_id").val(newCid);
+                    }
+                }
+
                 $("#message").val(""); // Clear the message box
-                
-                // Force an immediate refresh after sending the message
-                refreshMessageHistory(); 
+
+                // Force an immediate refresh after sending the message and scroll to bottom
+                refreshMessageHistory(true);
                 // *** NEW: Refresh the chat list immediately ***
                 refreshChatList();
                 // Also update badges immediately
-                updateMessageBadge(); 
+                updateMessageBadge();
             });
         }
     });
 
 
-    // Initial scroll of message history to the bottom
-    $(".msg_history").scrollTop($(".msg_history")[0].scrollHeight);
+    // Initial scroll of message history to the bottom (only on first load)
+    if ($(".msg_history").length) {
+        $(".msg_history").scrollTop($(".msg_history")[0].scrollHeight);
+    }
 
     // Initial load for the notifications page if we are on it (re-added)
     if ($('#notifications-list-page').length) {

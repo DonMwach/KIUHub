@@ -10,10 +10,9 @@ if (!isset($_SESSION['userId'])) {
 }
 
 $currentUserId = $_SESSION['userId'];
-$total_unread_count = 0;
 
-// 1. Get Unread Messages (from 'messages' table) 
-// *** MODIFIED: Now counts ALL individual unread messages, not just unique conversations ***
+// ONLY count unread DIRECT MESSAGES (from 'messages' table)
+// DO NOT include notifications here - they have their own badge on the bell icon
 $sql_msg = "SELECT COUNT(id) AS unread_messages_count
             FROM messages m
             WHERE m.user_to = ? AND m.msg_read = 0";
@@ -24,12 +23,10 @@ if (mysqli_stmt_prepare($stmt_msg, $sql_msg)) {
     mysqli_stmt_execute($stmt_msg);
     $result_msg = mysqli_stmt_get_result($stmt_msg);
     $row_msg = mysqli_fetch_assoc($result_msg);
-    // Messages are now summed as individual messages for the badge
-    $total_unread_count += $row_msg['unread_messages_count']; 
+    echo $row_msg['unread_messages_count'];
+} else {
+    echo 0;
 }
-
-// Echo the final total count
-echo $total_unread_count;
 
 mysqli_close($conn);
 ?>

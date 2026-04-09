@@ -2,11 +2,11 @@
 
 session_start();
 
-if (isset($_GET['topic']) && isset($_GET['post']) && ($_GET['by'] == $_SESSION['userId']) 
-        && isset($_SESSION['userId']))
+if (isset($_SESSION['userId']) && isset($_GET['topic']) && isset($_GET['post']) && isset($_GET['by']) 
+        && ($_GET['by'] == $_SESSION['userId']))
 {
     
-    require 'dbh.inc.php';
+    require __DIR__ . '/dbh.inc.php';
     
     $post = $_GET['post'];
     $topic = $_GET['topic'];
@@ -34,6 +34,6 @@ if (isset($_GET['topic']) && isset($_GET['post']) && ($_GET['by'] == $_SESSION['
 
 else
 {
-    header("Location: ../posts.php?topic=".$topic);
+    header("Location: ../index.php");
     exit();
 }

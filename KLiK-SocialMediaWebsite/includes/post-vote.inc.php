@@ -6,6 +6,7 @@ if (isset($_GET['topic']) && isset($_GET['post']) && isset($_GET['vote'])
         && isset($_SESSION['userId']))
 {
     require 'dbh.inc.php';
+    require_once 'notification_helper.php';
     
     $post = $_GET['post'];
     $topic = $_GET['topic'];
@@ -90,6 +91,31 @@ if (isset($_GET['topic']) && isset($_GET['post']) && isset($_GET['vote'])
     {
         mysqli_stmt_bind_param($stmt, "sss", $post, $_SESSION['userId'], $vote);
         mysqli_stmt_execute($stmt);
+
+        if ($vote === '1') {
+            $sql_owner = "SELECT post_by FROM posts WHERE post_id = ?";
+            $stmt_owner = mysqli_stmt_init($conn);
+            if (mysqli_stmt_prepare($stmt_owner, $sql_owner)) {
+                mysqli_stmt_bind_param($stmt_owner, "s", $post);
+                mysqli_stmt_execute($stmt_owner);
+                $ownerResult = mysqli_stmt_get_result($stmt_owner);
+                if ($ownerRow = mysqli_fetch_assoc($ownerResult)) {
+                    if ($ownerRow['post_by'] != $_SESSION['userId']) {
+                        logNotification(
+                            $conn,
+                            $ownerRow['post_by'],
+                            $_SESSION['userId'],
+                            'reaction',
+                            'post',
+                            $post,
+                            'Someone liked your forum post.',
+                            'posts.php?topic=' . $topic
+                        );
+                    }
+                }
+            }
+        }
+
         header("Location: ../posts.php?topic=".$topic);
         exit();
     }

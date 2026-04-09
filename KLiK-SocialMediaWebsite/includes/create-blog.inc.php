@@ -39,11 +39,14 @@ if (isset($_POST['create-blog-submit']))
             }
             else
             {
-                $id = $_SESSION['blog_id'];
-                
+                if (!isset($_SESSION['userId'])) {
+                    header("Location: ../login.php");
+                    exit();
+                }
+
                 $FileNameNew = 'blog-cover.png';
                 
-                require 'upload.inc.php';
+                require __DIR__ . '/upload.inc.php';
                 
                 $sql = "insert into blogs(blog_title, blog_by, blog_date, blog_content, blog_img) "
                         . "values (?,?,now(),?,?)";
@@ -64,6 +67,7 @@ if (isset($_POST['create-blog-submit']))
                     mysqli_stmt_store_result($stmt);      
                     
                     header("Location: ../create-blog.php");
+                    exit();
                 }
             }
         }

@@ -15,7 +15,8 @@ $total_alert_count = 0;
 // SQL to count ALL unread alerts/mentions from the new 'notifications' table
 $sql = "SELECT COUNT(id) AS unread_alert_count
         FROM notifications 
-        WHERE user_id = ? AND is_read = 0";
+        WHERE user_id = ? AND is_read = 0
+          AND notification_type IN ('mention','reaction')";
 
 $stmt = mysqli_stmt_init($conn);
 

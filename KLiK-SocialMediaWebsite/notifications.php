@@ -43,5 +43,28 @@ include 'includes/HTML-head.php';
 <script src="js/bootstrap.min.js"></script>
 <script src="js/script.js"></script>
 
+<script>
+// Ensure notifications load immediately with a small delay to ensure jQuery is ready
+$(document).ready(function() {
+    // Load notifications immediately on page load
+    function loadNotifications(containerId) {
+        $.get("includes/get_notifications_ajax.php", function(data) {
+            $(containerId).html(data);
+        }).fail(function() {
+            $(containerId).html('<div class="p-4 text-center text-secondary">Error loading notifications</div>');
+        });
+    }
+    
+    // Load immediately
+    loadNotifications('#notifications-list-page');
+    
+    // Then reload every 5 seconds while on this page
+    setInterval(function() {
+        loadNotifications('#notifications-list-page');
+    }, 5000);
+});
+</script>
+
 </body>
+</html>
 </html>

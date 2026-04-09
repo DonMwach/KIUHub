@@ -26,7 +26,7 @@
         if (!mysqli_stmt_prepare($stmt_auth, $sql_auth)) {
             die('SQL error during auth check');
         }
-        mysqli_stmt_bind_param($stmt_auth, "s", $postId);
+        mysqli_stmt_bind_param($stmt_auth, "i", $postId);
         mysqli_stmt_execute($stmt_auth);
         $result_auth = mysqli_stmt_get_result($stmt_auth);
         $post = mysqli_fetch_assoc($result_auth);
@@ -43,7 +43,7 @@
                 $sql_unpin_all = "UPDATE posts SET post_pinned = 0 WHERE post_topic = ?";
                 $stmt_unpin = mysqli_stmt_init($conn);
                 if (mysqli_stmt_prepare($stmt_unpin, $sql_unpin_all)) {
-                    mysqli_stmt_bind_param($stmt_unpin, "s", $topic);
+                    mysqli_stmt_bind_param($stmt_unpin, "i", $topic);
                     mysqli_stmt_execute($stmt_unpin);
                 }
             }
@@ -56,7 +56,7 @@
                 die('SQL error during pin update');
             } else {
                 // If action is 'unpin', $pinValue is 0, unpinning the post
-                mysqli_stmt_bind_param($stmt_update, "ss", $pinValue, $postId);
+                mysqli_stmt_bind_param($stmt_update, "ii", $pinValue, $postId);
                 mysqli_stmt_execute($stmt_update);
                 
                 // Success: Redirect back to the topic page

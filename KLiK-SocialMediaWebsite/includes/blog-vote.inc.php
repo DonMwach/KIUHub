@@ -5,6 +5,7 @@ session_start();
 if (isset($_GET['blog']) && isset($_SESSION['userId']))
 {
         require 'dbh.inc.php';
+        require_once 'notification_helper.php';
     
         $blog = $_GET['blog'];
     
@@ -59,6 +60,29 @@ if (isset($_GET['blog']) && isset($_SESSION['userId']))
                 {
                     mysqli_stmt_bind_param($stmt, "ss", $blog, $_SESSION['userId']);
                     mysqli_stmt_execute($stmt);
+
+                    // Create a reaction notification for the blog owner
+                    $sql_owner = "SELECT blog_by FROM blogs WHERE blog_id = ?";
+                    $stmt_owner = mysqli_stmt_init($conn);
+                    if (mysqli_stmt_prepare($stmt_owner, $sql_owner)) {
+                        mysqli_stmt_bind_param($stmt_owner, "s", $blog);
+                        mysqli_stmt_execute($stmt_owner);
+                        $ownerResult = mysqli_stmt_get_result($stmt_owner);
+                        if ($ownerRow = mysqli_fetch_assoc($ownerResult)) {
+                            if ($ownerRow['blog_by'] != $_SESSION['userId']) {
+                                logNotification(
+                                    $conn,
+                                    $ownerRow['blog_by'],
+                                    $_SESSION['userId'],
+                                    'reaction',
+                                    'blog',
+                                    $blog,
+                                    'Someone liked your blog.',
+                                    'blog-page.php?id=' . $blog
+                                );
+                            }
+                        }
+                    }
                     
                     header("Location: ../blog-page.php?id=".$blog);
                     exit();
